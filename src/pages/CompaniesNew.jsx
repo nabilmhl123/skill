@@ -26,15 +26,29 @@ const CompaniesNew = () => {
   // Dupliquer les partenaires pour un défilement infini
   const duplicatedPartners = [...partners, ...partners, ...partners];
 
-  // Problems data
+  // Problems data - Traditional methods comparison
   const problems = [
-    'Avez cherchez en urgence à recruter dans un métier en tension',
-    'Avez testé des cabinets de recrutement trop chers, ou de l\'intérim inefficace',
-    'Avez déjà posté des annonces, sans résultat',
-    'Avez des validations internes lentes, managers débordés',
-    'Vous n\'avez pas le temps de trier et qualifier des CV non qualifiés',
-    'Avez un mauvais matching : localisation / salaires / horaires'
+    {
+      title: 'Pôle Emploi / Indeed',
+      description: 'Profils non qualifiés, ou qui ne répondent jamais.'
+    },
+    {
+      title: 'LinkedIn',
+      description: 'Profils trop génériques, pas spécialisés dans les métiers techniques de l\'industrie.'
+    },
+    {
+      title: 'Cabinets de recrutement',
+      description: '4000 à 8000 € par recrutement. Trop cher et trop long (60 jours).'
+    }
   ];
+
+  // Testimonial for Why section
+  const whyTestimonial = {
+    quote: "On a arrêté de payer des annonces inutiles. Sur Skillijob on voit les profils avant de payer. On a recruté 2 régleurs en 1 semaine pour 80 € au lieu de 6000 €.",
+    name: "Marc D.",
+    role: "Directeur Usine",
+    company: "Plasturgie"
+  };
 
   // Benefits data
   const benefits = [
@@ -190,6 +204,54 @@ const CompaniesNew = () => {
         </div>
       </section>
 
+      {/* Highlights Section */}
+      <section className="highlights-section">
+        <div className="container">
+          <div className="highlights">
+            <h3 className="highlights-title">En clair, Skillijob c'est :</h3>
+            <div className="highlights-row">
+              <div className="highlight-item">
+                <div className="icon-wrapper">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6C00FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path>
+                    <path d="M12 18V6"></path>
+                  </svg>
+                </div>
+                <p className="kpi-small">Jusqu'à</p>
+                <p className="kpi-large">4 000 €*</p>
+                <p className="kpi-desc">d'Économies par recrutement vs cabinet classique</p>
+              </div>
+
+              <div className="highlight-item">
+                <div className="icon-wrapper">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6B3BFF" strokeWidth="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <p className="kpi-small">Jusqu'à</p>
+                <p className="kpi-large">50 H</p>
+                <p className="kpi-desc">de gain de temps sur le processus de recrutement</p>
+              </div>
+
+              <div className="highlight-item">
+                <div className="icon-wrapper">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6B3BFF" strokeWidth="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="8.5" cy="7" r="4"></circle>
+                    <polyline points="17 11 19 13 23 9"></polyline>
+                  </svg>
+                </div>
+                <p className="kpi-small">Plus de</p>
+                <p className="kpi-large">3 000</p>
+                <p className="kpi-desc">profils qualifiés disponibles dans nos secteurs</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Why Section - Problems - Glass Cards */}
       <section
         aria-labelledby="why-title"
@@ -198,17 +260,33 @@ const CompaniesNew = () => {
       >
         <div className="container">
           <h2 className="section-title problems-title" id="why-title">
-            Trop de temps perdu, Trop peu de bons profils!
+            Vous n'arrivez pas à trouver de bons profils industrie ?
           </h2>
           <p className="section-sub problems-subtitle">
-            Si vous êtes ici, c'est probablement parce que vous :
+            Les méthodes traditionnelles sont trop lentes ou trop chères.
           </p>
           <div className="problems-grid">
             {problems.map((problem, idx) => (
               <div key={idx} className="problem-card">
-                <p>{problem}</p>
+                <h3 className="problem-title">{problem.title}</h3>
+                <p className="problem-description">{problem.description}</p>
               </div>
             ))}
+          </div>
+
+          {/* Testimonial */}
+          <div className="why-testimonial">
+            <div className="testimonial-content">
+              <svg className="quote-icon" width="40" height="40" viewBox="0 0 24 24" fill="none">
+                <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z" fill="currentColor" />
+                <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z" fill="currentColor" />
+              </svg>
+              <p className="testimonial-quote">{whyTestimonial.quote}</p>
+              <div className="testimonial-author">
+                <strong>{whyTestimonial.name}</strong>
+                <span>{whyTestimonial.role}, {whyTestimonial.company}</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -216,45 +294,81 @@ const CompaniesNew = () => {
       {/* Benefits Section */}
       <section aria-labelledby="benefits-title" id="avantages" className="benefits-section">
         <div className="container">
-          <h2 className="section-title" id="benefits-title">
-            Skillijob, c'est une <strong>nouvelle façon de recruter</strong>.
-          </h2>
-          <div className="benefits-tagline">
-            <span>Simple.</span>
-            <span>Rapide.</span>
-            <span>Efficace.</span>
+          {/* Top Stats Bar */}
+          <div className="benefits-stats-bar">
+            <div className="stats-bar-content">
+              <div className="stats-bar-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="8.5" cy="7" r="4"></circle>
+                  <polyline points="17 11 19 13 23 9"></polyline>
+                </svg>
+              </div>
+              <div className="stats-bar-text">
+                <strong>250+ profils consultables</strong>
+                <span>Techniciens d'usinage, Programmeurs CN, Régleurs, Ajusteurs, Tourneurs-fraiseurs</span>
+              </div>
+            </div>
           </div>
-          <p className="section-sub">
-            On ne vous envoie pas des CV. On vous met en relation avec des candidats <strong>disponibles, déjà qualifiés</strong> par notre équipe.
-          </p>
 
-          <div className="benefits-grid">
-            <div className="benefit-card">
-              <h3>Gagnez du temps dès le départ</h3>
-              <p className="section-sub">
-                Vous accédez directement à des profils disponibles, déjà qualifiés. Nos clients économisent en moyenne <strong>8 à 12 heures</strong> par recrutement.
-              </p>
+          {/* Benefits Cards */}
+          <div className="benefits-cards-grid">
+            <div className="benefit-card-new">
+              <div className="benefit-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </div>
+              <h3>Consultez gratuitement</h3>
+              <p>Accès illimité à tous les profils anonymes. Filtrez par métier, localisation, expérience.</p>
+              <div className="benefit-price">0€</div>
             </div>
 
-            <div className="benefit-card">
-              <h3>Payez pour du concret, pas pour du flou</h3>
-              <p className="section-sub">
-                Vous choisissez les profils. Vous décidez qui rencontrer. Jusqu'à <strong>4 000 €</strong> d'économies par rapport à un cabinet classique.
-              </p>
+            <div className="benefit-card-new">
+              <div className="benefit-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <circle cx="12" cy="16" r="1"></circle>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+              <h3>Payez uniquement si intéressé</h3>
+              <p>Un profil vous plaît ? Débloquez-le <strong>(39,80€)</strong> pour obtenir CV + coordonnées. Contactez directement.</p>
+              <div className="benefit-price">39,80€ <span className="price-unit">/ profil</span></div>
             </div>
 
-            <div className="benefit-card">
-              <h3>Accédez à un vivier actif et ciblé</h3>
-              <p className="section-sub">
-                Tous nos candidats sont appelés, validés et disponibles. Plus de <strong>3 000 profils qualifiés</strong> dans les secteurs en tension.
-              </p>
+            <div className="benefit-card-new">
+              <div className="benefit-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+              </div>
+              <h3>Profils actifs et disponibles</h3>
+              <p>Tous nos candidats sont pré-qualifiés par notre équipe RH. Disponibilité confirmée.</p>
+              <div className="benefit-checkmark">✓</div>
             </div>
+          </div>
 
-            <div className="benefit-card">
-              <h3>Recrutez rapidement, sereinement</h3>
-              <p className="section-sub">
-                Vous êtes accompagné à chaque étape, jusqu'à l'entretien. <strong>80 %</strong> de nos clients recrutent en <strong>moins de 3 semaines</strong>.
-              </p>
+          {/* Bottom Growth Bar */}
+          <div className="benefits-growth-bar">
+            <div className="growth-bar-header">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                <polyline points="17 6 23 6 23 12"></polyline>
+              </svg>
+              <h4>Croissance rapide</h4>
+            </div>
+            <div className="growth-stats">
+              <div className="growth-stat">
+                <strong>+30 à 50</strong>
+                <span>nouveaux profils qualifiés CHAQUE JOUR grâce à nos campagnes actives sur LinkedIn, Facebook, Indeed</span>
+              </div>
+              <div className="growth-divider"></div>
+              <div className="growth-stat">
+                <strong>30 000 CV</strong>
+                <span>en base que nous qualifions progressivement</span>
+              </div>
             </div>
           </div>
         </div>
@@ -266,83 +380,77 @@ const CompaniesNew = () => {
           <h2 className="section-title" id="how-title">
             Comment ça marche ?
           </h2>
-          <p className="section-sub">
-            Un parcours simple en 3 étapes — sans friction.
+          <p className="section-sub how-subtitle">
+            3 clics pour recruter
           </p>
 
-          <div className="steps-grid">
-            {steps.map((step, idx) => (
-              <div key={idx} className="step-card">
-                <div className="step-num">{step.number}</div>
-                <div className="kpi">{step.title}</div>
-                <p className="section-sub">{step.description}</p>
+          {/* 3 Steps */}
+          <div className="how-steps-new">
+            {/* Step 1 */}
+            <div className="how-step-card">
+              <div className="step-number">1</div>
+              <h3>Inscrivez-vous gratuitement</h3>
+              <div className="step-details">
+                <p><strong>Créer votre compte en 30 secondes.</strong></p>
+                <p>Accès immédiat à toute la CVthèque industrie + Publication d'offres ILLIMITÉES.</p>
+                <div className="step-badge">100% gratuit</div>
               </div>
-            ))}
-          </div>
+            </div>
 
-          {/* Timeline Roadmap intégrée */}
-          <div className="timeline-wrapper">
-            <div className="timeline-container">
-
-              <div className="milestone" data-position="top">
-                <div className="milestone-content">
-                  <h3 className="milestone-title">CONSULTER</h3>
-                  {/* <p className="milestone-desc">Créez votre compte entreprise en quelques clics</p> */}
+            {/* Step 2 */}
+            <div className="how-step-card">
+              <div className="step-number">2</div>
+              <h3>Consultez & Filtrez</h3>
+              <div className="step-details">
+                <p>Parcourez tous les profils disponibles (base mise à jour quotidiennement avec <strong>30-50 nouveaux candidats</strong>).</p>
+                <p>Filtrez par métier (Technicien d'usinage, Régleur...), zone, expérience. Ajoutez en favoris.</p>
+                <div className="step-highlight">
+                  <span className="highlight-label">Base en croissance RAPIDE :</span>
+                  <span className="highlight-value">30 000 CV en qualification</span>
                 </div>
-                <div className="milestone-circle">
-                  <span>01</span>
-                </div>
+                <div className="step-badge">GRATUIT illimité</div>
               </div>
+            </div>
 
-              <div className="milestone" data-position="bottom">
-                <div className="milestone-circle">
-                  <span>02</span>
-                </div>
-                <div className="milestone-content">
-                  <h3 className="milestone-title">DÉBLOQUER</h3>
-                  {/* <p className="milestone-desc">Parcourez +3000 profils qualifiés dans votre secteur</p> */}
-                </div>
+            {/* Step 3 */}
+            <div className="how-step-card">
+              <div className="step-number">3</div>
+              <h3>Débloquez & Contactez</h3>
+              <div className="step-details">
+                <p>Profil intéressant ? Cliquez 'Contacter' <strong>(39,80€)</strong>.</p>
+                <p>Recevez instantanément : <strong>CV complet + Email + Téléphone</strong>.</p>
+                <p>Appelez le candidat.</p>
               </div>
-
-              <div className="milestone" data-position="top">
-                <div className="milestone-content">
-                  <h3 className="milestone-title">CONTACTER</h3>
-                  {/* <p className="milestone-desc">Choisissez 5 candidats correspondant à vos besoins</p> */}
-                </div>
-                <div className="milestone-circle">
-                  <span>03</span>
-                </div>
-              </div>
-
-              <div className="milestone" data-position="bottom">
-                <div className="milestone-circle">
-                  <span>04</span>
-                </div>
-                <div className="milestone-content">
-                  <h3 className="milestone-title">RENCONTRER</h3>
-                  {/* <p className="milestone-desc">Contactez directement vos candidats préqualifiés</p> */}
-                </div>
-              </div>
-
-              <div className="milestone" data-position="top">
-                <div className="milestone-content">
-                  <h3 className="milestone-title">RECRUTER</h3>
-                  {/* <p className="milestone-desc">Embauchez en moins de 30 jours garanti</p> */}
-                </div>
-                <div className="milestone-circle">
-                  <span>05</span>
-                </div>
-              </div>
-
             </div>
           </div>
 
-          <div className="cta" style={{ marginTop: '2.5rem', justifyContent: 'center' }}>
-            <Button variant="primary" size="large" href="https://form.jotform.com/252922402753050" external>
-              Voir les candidats
-            </Button>
-            <Button variant="yellow" size="large" href="/paiements">
-              Obtenir mes 5 profils qualifiés
+          {/* Plus-Value Section */}
+          <div className="how-plus-value">
+            <div className="plus-value-header">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 16v-4"></path>
+                <path d="M12 8h.01"></path>
+              </svg>
+              <h3>Notre Plus-Value</h3>
+            </div>
+            <div className="plus-value-content">
+              <h4>Sourcing actif sur les réseaux sociaux</h4>
+              <p><strong>On ne se contente pas d'attendre :</strong> Nous diffusons activement votre offre sur LinkedIn, Facebook, Indeed et nos réseaux partenaires.</p>
+              <p>Vous êtes visible partout, même si vous n'êtes pas sur les réseaux sociaux.</p>
+              <div className="plus-value-result">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span><strong>Résultat :</strong> Plus de candidatures qualifiées pour vous.</span>
+              </div>
+            </div>
+          </div>
+
+          {/* CTA */}
+          <div className="how-cta">
+            <Button variant="primary" size="large" href="/login?userType=company">
+              Commencer Gratuitement
             </Button>
           </div>
         </div>
@@ -424,49 +532,6 @@ const CompaniesNew = () => {
                 </div>
               </div>
             </article>
-          </div>
-
-          <div className="highlights">
-            <h3 className="highlights-title">En clair, Skillijob c'est :</h3>
-            <div className="highlights-row">
-              <div className="highlight-item">
-                <div className="icon-wrapper">
-                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6C00FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path>
-                    <path d="M12 18V6"></path>
-                  </svg>
-                </div>
-                <p className="kpi-small">Jusqu'à</p>
-                <p className="kpi-large">4 000 €*</p>
-                <p className="kpi-desc">d'Économies par recrutement vs cabinet classique</p>
-              </div>
-
-              <div className="highlight-item">
-                <div className="icon-wrapper">
-                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6B3BFF" strokeWidth="2">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polyline points="12 6 12 12 16 14"></polyline>
-                  </svg>
-                </div>
-                <p className="kpi-small">Jusqu'à</p>
-                <p className="kpi-large">50 H</p>
-                <p className="kpi-desc">de gain de temps sur le processus de recrutement</p>
-              </div>
-
-              <div className="highlight-item">
-                <div className="icon-wrapper">
-                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6B3BFF" strokeWidth="2">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="8.5" cy="7" r="4"></circle>
-                    <polyline points="17 11 19 13 23 9"></polyline>
-                  </svg>
-                </div>
-                <p className="kpi-small">Plus de</p>
-                <p className="kpi-large">3 000</p>
-                <p className="kpi-desc">profils qualifiés disponibles dans nos secteurs</p>
-              </div>
-            </div>
           </div>
         </div>
       </section>

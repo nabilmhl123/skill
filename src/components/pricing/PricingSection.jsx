@@ -12,37 +12,34 @@ const PricingSection = () => {
       period: 'Gratuit',
       description: 'Découvrir Skillijob, consulter des profils anonymes et publier ses premières offres gratuitement',
       features: [
-        'Accès illimité à la CVthèque (profils anonymisés)',
-        'Dépôt d\'offres d\'emploi gratuit et illimité',
-        'Génération automatique de fiche de poste',
-        'Recherche manuelle via filtres',
-        'Alertes automatiques',
-        'Assistante virtuelle intégrée',
-        'Accès instantané',
+        'Accès à la CVthèque (profils anonymisés)',
+        'Filtre avancés illimités',
+        'Offres d\'emplois illimitées',
+        'Ajout favoris',
         'Aucun engagement'
       ],
-      cta: 'Découvrir Skillijob',
+      cta: 'Commencer gratuitement',
       variant: 'secondary',
       popular: false,
       showPrice: false
     },
     {
-      name: 'Starter',
+      name: 'PRO',
       title: 'Le Plus Populaire',
-      price: 990,
-      period: 'Pack 5 crédits – 60 jours',
+      price: 199,
+      period: 'HT – mois',
       description: 'Recruter rapidement, sans risque, en débloquant les profils de son choix',
       features: [
-        '5 crédits = 5 profils à débloquer (valables 60 jours)',
-        'CV complet + coordonnées + compte-rendu RH détaillé',
-        'Profils présélectionnés par nos équipes RH',
+        'Tout du pack Découverte +',
+        '5 déblocages inclus (39,80€/profil)',
+        'CV complet + coordonnées',
+        'Accès instantané aux profils',
         'Profils débloqués et livrés sous 24h',
         'Jusqu\'à 5 entretiens assurés selon profils',
         'Garantie remplacement si absence',
-        'Conseiller RH dédié pour ajuster vos recherches',
-        'Sans abonnement'
+        'Support prioritaire',
       ],
-      cta: 'Obtenir mon pack Starter',
+      cta: 'Profiter de l\'offre',
       variant: 'primary',
       popular: true
     },
@@ -51,18 +48,16 @@ const PricingSection = () => {
       title: 'Sur Mesure',
       price: 1490,
       period: 'Sur devis (à partir de)',
-      description: 'Confier tout le recrutement à un expert Skillijob, du sourcing à l\'intégration',
+      description: 'Confier tout le recrutement à un expert Skillijob, du sourcing à l\'intégration (Sur Devis)',
       features: [
-        'Accès prioritaire + sourcing multi-canal',
+        'Tout du pack PRO +',
+        'Accès prioritaire + sourcing actif dédié',
         'Fiche de poste rédigée et optimisée par experts',
         'Sourcing multicanal + chasse ciblée + entretien RH',
         'Gestion complète du processus d\'entretien',
         'Chef de projet RH dédié à votre entreprise',
-        'Garantie remplacement pendant la période d\'essai',
-        'Délai moyen : 7 à 15 jours de recrutement',
-        'Intégration POEI, recrutement international, suivi complet'
       ],
-      cta: 'Tarif personnalisé',
+      cta: 'Nous contacter',
       variant: 'secondary',
       popular: false,
       showPrice: false
@@ -83,9 +78,9 @@ const PricingSection = () => {
           <Icons.Target size={20} />
           <span>Tarifs transparents. Sans surprise</span>
         </div>
-        <h2 className="pricing-title">Des offres flexibles pour tous</h2>
+        <h2 className="pricing-title">Des tarifs simples et sans engagement</h2>
         <p className="pricing-subtitle">
-          Choisissez l'offre qui correspond à vos besoins et évoluez à votre rythme
+          Testez gratuitement dès maintenant
         </p>
       </motion.div>
 
@@ -104,7 +99,7 @@ const PricingSection = () => {
             {plan.popular && (
               <div className="popular-badge">
                 <Icons.Zap size={16} />
-                <span>Plus populaire</span>
+                <span>Recommandé</span>
               </div>
             )}
 
@@ -147,6 +142,7 @@ const PricingSection = () => {
           </motion.div>
         ))}
       </div>
+
     </section>
   );
 };

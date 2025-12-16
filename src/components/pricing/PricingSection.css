@@ -330,6 +330,8 @@
   background: transparent !important;
   color: #6C00FF !important;
   font-weight: 700;
+  font-size: 1.05rem;
+  padding: 16px 24px;
   transition: all 0.3s ease;
 }
 
